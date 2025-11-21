@@ -2,17 +2,22 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 
 // Using Gemini integration blueprint
 // The newest Gemini model is "gemini-2.5-flash" - do not change unless explicitly requested
-const apiKey = process.env.GEMINI_API_KEY;
+
+// Try both GEMINI_API_KEY and GOOGLE_API_KEY for compatibility
+const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
 
 if (!apiKey) {
-  console.warn(
-    "⚠️  WARNING: GEMINI_API_KEY is not set. Please add your Gemini API key to Replit Secrets:\n" +
-    "1. Click the 'Secrets' (lock icon) in the left sidebar\n" +
-    "2. Click 'Create Secret'\n" +
-    "3. Name: GEMINI_API_KEY\n" +
-    "4. Value: Your Google AI API key from https://ai.google.dev\n" +
-    "5. Click 'Add Secret'\n" +
-    "6. Refresh your app"
+  console.error(
+    "❌ ERROR: Gemini API key is not configured!\n" +
+    "To fix this:\n" +
+    "1. Go to https://ai.google.dev/\n" +
+    "2. Click 'Get API Key' and create one\n" +
+    "3. In Replit, click the 'Secrets' icon (lock) in the left sidebar\n" +
+    "4. Click 'Create Secret'\n" +
+    "5. Name: GOOGLE_API_KEY\n" +
+    "6. Value: Paste your API key (starts with AIzaSy...)\n" +
+    "7. Click 'Add Secret'\n" +
+    "8. Refresh this page"
   );
 }
 
