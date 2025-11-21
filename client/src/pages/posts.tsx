@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { Plus, Calendar, Edit, Trash2, Instagram } from "lucide-react";
+import { Plus, Calendar, Edit, Trash2, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -70,9 +70,9 @@ export default function Posts() {
     <div className="max-w-7xl mx-auto px-4 md:px-8 py-8">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold mb-2">Instagram Posts</h1>
+          <h1 className="text-3xl md:text-4xl font-bold mb-2">Posts</h1>
           <p className="text-muted-foreground">
-            Manage, schedule, and publish your Instagram content
+            Create, edit, schedule, and manage your posts
           </p>
         </div>
         <Button
@@ -109,7 +109,7 @@ export default function Posts() {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <Instagram className="w-16 h-16 text-muted-foreground/50" />
+                  <FileText className="w-16 h-16 text-muted-foreground/50" />
                 )}
               </div>
               <CardContent className="p-4 space-y-4">
@@ -160,13 +160,13 @@ export default function Posts() {
       ) : (
         <Card className="p-12 text-center">
           <div className="flex flex-col items-center gap-4">
-            <Instagram className="w-16 h-16 text-muted-foreground" />
+            <FileText className="w-16 h-16 text-muted-foreground" />
             <div>
               <h3 className="text-xl font-semibold mb-2" data-testid="heading-no-posts">
                 No posts yet
               </h3>
               <p className="text-muted-foreground mb-4">
-                Create your first Instagram post to get started
+                Create your first post to get started
               </p>
               <Button data-testid="button-create-first-post" onClick={() => setIsModalOpen(true)}>
                 <Plus className="w-5 h-5 mr-2" />
