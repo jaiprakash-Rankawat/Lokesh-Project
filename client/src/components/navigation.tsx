@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Sparkles, Instagram, CheckCircle2, Info, Menu, X } from "lucide-react";
+import { Sparkles, FileText, CheckCircle2, Info, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 
@@ -9,7 +9,7 @@ export default function Navigation() {
 
   const navigation = [
     { name: "Home", href: "/", icon: Sparkles },
-    { name: "Posts", href: "/posts", icon: Instagram },
+    { name: "Posts", href: "/posts", icon: FileText },
     { name: "Grammar Check", href: "/grammar", icon: CheckCircle2 },
     { name: "About", href: "/about", icon: Info },
   ];

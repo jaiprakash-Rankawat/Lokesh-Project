@@ -163,7 +163,7 @@ export default function PostFormModal({
                   <FormControl>
                     <Textarea
                       data-testid="input-caption"
-                      placeholder="Write your Instagram caption..."
+                      placeholder="Write your post caption..."
                       className="min-h-[120px]"
                       {...field}
                     />
@@ -191,54 +191,54 @@ export default function PostFormModal({
               )}
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <FormField
-                control={form.control}
-                name="status"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Status</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
-                      <FormControl>
-                        <SelectTrigger data-testid="select-status">
-                          <SelectValue placeholder="Select status" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="draft" data-testid="option-status-draft">Draft</SelectItem>
-                        <SelectItem value="scheduled" data-testid="option-status-scheduled">Scheduled</SelectItem>
-                        <SelectItem value="posted" data-testid="option-status-posted">Posted</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="scheduledDate"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Schedule Date & Time</FormLabel>
+            <FormField
+              control={form.control}
+              name="status"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Status</FormLabel>
+                  <Select
+                    onValueChange={field.onChange}
+                    defaultValue={field.value}
+                  >
                     <FormControl>
-                      <div className="relative">
-                        <Input
-                          data-testid="input-scheduled-date"
-                          type="datetime-local"
-                          {...field}
-                        />
-                        <Calendar className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
-                      </div>
+                      <SelectTrigger data-testid="select-status">
+                        <SelectValue placeholder="Select status" />
+                      </SelectTrigger>
                     </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
+                    <SelectContent>
+                      <SelectItem value="draft" data-testid="option-status-draft">Draft</SelectItem>
+                      <SelectItem value="scheduled" data-testid="option-status-scheduled">Scheduled</SelectItem>
+                      <SelectItem value="posted" data-testid="option-status-posted">Posted</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="scheduledDate"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Schedule Date & Time (Optional)</FormLabel>
+                  <FormControl>
+                    <div className="relative">
+                      <Input
+                        data-testid="input-scheduled-date"
+                        type="datetime-local"
+                        placeholder="Select a date and time for scheduling"
+                        {...field}
+                        value={field.value || ""}
+                      />
+                      <Calendar className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
             <div className="flex gap-3 justify-end pt-4 border-t">
               <Button
