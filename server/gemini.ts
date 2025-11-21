@@ -23,6 +23,16 @@ if (!apiKey) {
 
 const genAI = new GoogleGenerativeAI(apiKey || "");
 
+// Helper function to extract JSON from markdown code blocks
+function extractJSON(text: string): string {
+  // Remove markdown code blocks if present
+  const jsonMatch = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+  if (jsonMatch) {
+    return jsonMatch[1].trim();
+  }
+  return text.trim();
+}
+
 export async function generateIdeas(prompt: string): Promise<string[]> {
   try {
     const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
@@ -43,7 +53,8 @@ export async function generateIdeas(prompt: string): Promise<string[]> {
     });
 
     const text = response.response.text();
-    const result = JSON.parse(text);
+    const cleanedText = extractJSON(text);
+    const result = JSON.parse(cleanedText);
     return result.ideas || [];
   } catch (error) {
     if (error instanceof Error && error.message.includes("API key")) {
@@ -80,7 +91,8 @@ export async function checkGrammar(text: string): Promise<{
     });
 
     const responseText = response.response.text();
-    const result = JSON.parse(responseText);
+    const cleanedText = extractJSON(responseText);
+    const result = JSON.parse(cleanedText);
     return {
       correctedText: result.correctedText || text,
       suggestions: result.suggestions || [],
