@@ -1,37 +1,63 @@
-import { type User, type InsertUser } from "@shared/schema";
+import { type Post, type InsertPost } from "@shared/schema";
 import { randomUUID } from "crypto";
 
-// modify the interface with any CRUD methods
-// you might need
-
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  getPosts(): Promise<Post[]>;
+  getPost(id: string): Promise<Post | undefined>;
+  createPost(post: InsertPost): Promise<Post>;
+  updatePost(id: string, post: Partial<InsertPost>): Promise<Post | undefined>;
+  deletePost(id: string): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
-  private users: Map<string, User>;
+  private posts: Map<string, Post>;
 
   constructor() {
-    this.users = new Map();
+    this.posts = new Map();
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async getPosts(): Promise<Post[]> {
+    return Array.from(this.posts.values()).sort((a, b) => {
+      const dateA = a.scheduledDate ? new Date(a.scheduledDate).getTime() : 0;
+      const dateB = b.scheduledDate ? new Date(b.scheduledDate).getTime() : 0;
+      return dateB - dateA;
+    });
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+  async getPost(id: string): Promise<Post | undefined> {
+    return this.posts.get(id);
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
+  async createPost(insertPost: InsertPost): Promise<Post> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+    const post: Post = {
+      id,
+      caption: insertPost.caption,
+      imageUrl: insertPost.imageUrl ?? null,
+      scheduledDate: insertPost.scheduledDate ?? null,
+      status: insertPost.status ?? "draft",
+    };
+    this.posts.set(id, post);
+    return post;
+  }
+
+  async updatePost(
+    id: string,
+    updates: Partial<InsertPost>,
+  ): Promise<Post | undefined> {
+    const post = this.posts.get(id);
+    if (!post) return undefined;
+
+    const updatedPost: Post = {
+      ...post,
+      ...updates,
+    };
+    this.posts.set(id, updatedPost);
+    return updatedPost;
+  }
+
+  async deletePost(id: string): Promise<boolean> {
+    return this.posts.delete(id);
   }
 }
 

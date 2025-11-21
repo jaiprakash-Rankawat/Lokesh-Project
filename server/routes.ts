@@ -1,13 +1,124 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { generateIdeas, checkGrammar } from "./openai";
+import { insertPostSchema, type IdeaGenerationRequest, type GrammarCheckRequest } from "@shared/schema";
+import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  // AI Idea Generation
+  app.post("/api/generate-ideas", async (req, res) => {
+    try {
+      const { prompt } = req.body as IdeaGenerationRequest;
+      
+      if (!prompt || typeof prompt !== "string") {
+        return res.status(400).json({ error: "Prompt is required" });
+      }
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+      const ideas = await generateIdeas(prompt);
+      res.json({ ideas });
+    } catch (error) {
+      console.error("Generate ideas error:", error);
+      res.status(500).json({ 
+        error: error instanceof Error ? error.message : "Failed to generate ideas" 
+      });
+    }
+  });
+
+  // Grammar Check
+  app.post("/api/check-grammar", async (req, res) => {
+    try {
+      const { text } = req.body as GrammarCheckRequest;
+      
+      if (!text || typeof text !== "string") {
+        return res.status(400).json({ error: "Text is required" });
+      }
+
+      const result = await checkGrammar(text);
+      res.json(result);
+    } catch (error) {
+      console.error("Grammar check error:", error);
+      res.status(500).json({ 
+        error: error instanceof Error ? error.message : "Failed to check grammar" 
+      });
+    }
+  });
+
+  // Get all posts
+  app.get("/api/posts", async (_req, res) => {
+    try {
+      const posts = await storage.getPosts();
+      res.json(posts);
+    } catch (error) {
+      console.error("Get posts error:", error);
+      res.status(500).json({ error: "Failed to fetch posts" });
+    }
+  });
+
+  // Get single post
+  app.get("/api/posts/:id", async (req, res) => {
+    try {
+      const post = await storage.getPost(req.params.id);
+      if (!post) {
+        return res.status(404).json({ error: "Post not found" });
+      }
+      res.json(post);
+    } catch (error) {
+      console.error("Get post error:", error);
+      res.status(500).json({ error: "Failed to fetch post" });
+    }
+  });
+
+  // Create post
+  app.post("/api/posts", async (req, res) => {
+    try {
+      const validatedData = insertPostSchema.parse(req.body);
+      const post = await storage.createPost(validatedData);
+      res.status(201).json(post);
+    } catch (error) {
+      console.error("Create post error:", error);
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid post data", details: error.errors });
+      }
+      res.status(500).json({ error: "Failed to create post" });
+    }
+  });
+
+  // Update post
+  app.patch("/api/posts/:id", async (req, res) => {
+    try {
+      const validatedData = insertPostSchema.partial().parse(req.body);
+      const post = await storage.updatePost(req.params.id, validatedData);
+      
+      if (!post) {
+        return res.status(404).json({ error: "Post not found" });
+      }
+      
+      res.json(post);
+    } catch (error) {
+      console.error("Update post error:", error);
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid post data", details: error.errors });
+      }
+      res.status(500).json({ error: "Failed to update post" });
+    }
+  });
+
+  // Delete post
+  app.delete("/api/posts/:id", async (req, res) => {
+    try {
+      const deleted = await storage.deletePost(req.params.id);
+      
+      if (!deleted) {
+        return res.status(404).json({ error: "Post not found" });
+      }
+      
+      res.status(204).send();
+    } catch (error) {
+      console.error("Delete post error:", error);
+      res.status(500).json({ error: "Failed to delete post" });
+    }
+  });
 
   const httpServer = createServer(app);
 
