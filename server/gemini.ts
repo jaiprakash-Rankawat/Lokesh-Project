@@ -23,14 +23,21 @@ if (!apiKey) {
 
 const genAI = new GoogleGenerativeAI(apiKey || "");
 
-// Helper function to extract JSON from markdown code blocks
-function extractJSON(text: string): string {
+// Helper function to extract JSON from markdown code blocks and parse it
+function extractAndParseJSON(text: string): any {
+  let cleanedText = text.trim();
+  
   // Remove markdown code blocks if present
-  const jsonMatch = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+  const jsonMatch = cleanedText.match(/```(?:json)?\s*([\s\S]*?)```/);
   if (jsonMatch) {
-    return jsonMatch[1].trim();
+    cleanedText = jsonMatch[1].trim();
   }
-  return text.trim();
+  
+  // Remove any leading/trailing quotes
+  cleanedText = cleanedText.replace(/^["']|["']$/g, '');
+  
+  // Parse and return
+  return JSON.parse(cleanedText);
 }
 
 export async function generateIdeas(prompt: string): Promise<string[]> {
@@ -53,8 +60,7 @@ export async function generateIdeas(prompt: string): Promise<string[]> {
     });
 
     const text = response.response.text();
-    const cleanedText = extractJSON(text);
-    const result = JSON.parse(cleanedText);
+    const result = extractAndParseJSON(text);
     return result.ideas || [];
   } catch (error) {
     if (error instanceof Error && error.message.includes("API key")) {
@@ -91,8 +97,7 @@ export async function checkGrammar(text: string): Promise<{
     });
 
     const responseText = response.response.text();
-    const cleanedText = extractJSON(responseText);
-    const result = JSON.parse(cleanedText);
+    const result = extractAndParseJSON(responseText);
     return {
       correctedText: result.correctedText || text,
       suggestions: result.suggestions || [],
