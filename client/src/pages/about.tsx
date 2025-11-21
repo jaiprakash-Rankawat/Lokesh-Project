@@ -1,4 +1,4 @@
-import { Sparkles, Instagram, CheckCircle2, Calendar } from "lucide-react";
+import { Sparkles, FileText, CheckCircle2, Calendar } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
 export default function About() {
@@ -7,19 +7,19 @@ export default function About() {
       icon: Sparkles,
       title: "AI Idea Generation",
       description:
-        "Transform your creative process with AI-powered content ideas. Get instant inspiration for your Instagram posts, captions, and campaigns.",
+        "Transform your creative process with AI-powered content ideas. Get instant inspiration for your next post, captions, and campaigns.",
     },
     {
-      icon: Instagram,
-      title: "Instagram Management",
+      icon: FileText,
+      title: "Post Management",
       description:
-        "Create, edit, and organize your Instagram posts in one place. Preview how your content will look before publishing.",
+        "Create, edit, and organize your posts in one place. Preview how your content will look before publishing.",
     },
     {
       icon: Calendar,
       title: "Smart Scheduling",
       description:
-        "Plan your content calendar efficiently. Schedule posts for optimal engagement times and never miss a posting opportunity.",
+        "Plan your content calendar efficiently. Schedule posts for the perfect time and never miss a posting opportunity.",
     },
     {
       icon: CheckCircle2,
@@ -36,8 +36,8 @@ export default function About() {
           About Content Creator Studio
         </h1>
         <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-          Your all-in-one platform for creating, managing, and perfecting social
-          media content with the power of artificial intelligence
+          Your all-in-one platform for creating, managing, and perfecting your
+          content with the power of artificial intelligence
         </p>
       </div>
 
@@ -51,7 +51,7 @@ export default function About() {
               We believe that creating compelling content shouldn't be
               complicated. Content Creator Studio combines cutting-edge AI
               technology with intuitive design to help content creators,
-              marketers, and businesses produce high-quality Instagram content
+              marketers, and businesses produce high-quality content
               efficiently. Whether you need fresh ideas, grammatically perfect
               captions, or a streamlined workflow, we've got you covered.
             </p>
@@ -86,13 +86,13 @@ export default function About() {
               step: 1,
               title: "Generate Ideas",
               description:
-                "Start by using our AI-powered idea generator. Simply describe what you're looking for, and get instant creative suggestions for your next Instagram post.",
+                "Start by using our AI-powered idea generator. Simply describe what you're looking for, and get instant creative suggestions for your next post.",
             },
             {
               step: 2,
               title: "Create Your Post",
               description:
-                "Head to the Posts page to create and edit your Instagram content. Add captions, schedule posting times, and organize your content calendar.",
+                "Head to the Posts page to create and edit your content. Add captions, schedule posting times, and organize your content calendar.",
             },
             {
               step: 3,
@@ -130,7 +130,7 @@ export default function About() {
             Ready to Elevate Your Content?
           </h2>
           <p className="text-lg opacity-90">
-            Start creating amazing Instagram content with the power of AI today.
+            Start creating amazing content with the power of AI today.
           </p>
         </CardContent>
       </Card>
