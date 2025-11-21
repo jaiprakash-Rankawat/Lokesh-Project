@@ -2,7 +2,21 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 
 // Using Gemini integration blueprint
 // The newest Gemini model is "gemini-2.5-flash" - do not change unless explicitly requested
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
+const apiKey = process.env.GEMINI_API_KEY;
+
+if (!apiKey) {
+  console.warn(
+    "⚠️  WARNING: GEMINI_API_KEY is not set. Please add your Gemini API key to Replit Secrets:\n" +
+    "1. Click the 'Secrets' (lock icon) in the left sidebar\n" +
+    "2. Click 'Create Secret'\n" +
+    "3. Name: GEMINI_API_KEY\n" +
+    "4. Value: Your Google AI API key from https://ai.google.dev\n" +
+    "5. Click 'Add Secret'\n" +
+    "6. Refresh your app"
+  );
+}
+
+const genAI = new GoogleGenerativeAI(apiKey || "");
 
 export async function generateIdeas(prompt: string): Promise<string[]> {
   try {
