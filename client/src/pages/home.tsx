@@ -67,15 +67,15 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-accent/5">
-      <div className="w-full max-w-4xl mx-auto px-4 md:px-8 py-12">
-        <div className="text-center mb-8">
+    <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-accent/5">
+      <div className="w-full max-w-5xl mx-auto px-4 md:px-8 py-12">
+        <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 mb-4">
             <Sparkles className="w-8 h-8 text-primary" />
             <h1 className="text-4xl md:text-5xl font-bold">AI Idea Generator</h1>
           </div>
           <p className="text-muted-foreground text-lg">
-            Transform your thoughts into compelling content ideas
+            Transform your thoughts into creative ideas
           </p>
         </div>
 
@@ -91,7 +91,7 @@ export default function Home() {
                       <FormControl>
                         <Textarea
                           data-testid="input-prompt"
-                          placeholder="Generate your ideas... (e.g., 'Give me 5 Instagram post ideas for a fitness brand')"
+                          placeholder="Enter your idea request... (e.g., 'Give me 5 ideas for improving customer engagement')"
                           className="min-h-[200px] text-base resize-none border-0 focus-visible:ring-0 p-0"
                           {...field}
                         />
@@ -103,55 +103,65 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            <Button
-              data-testid="button-generate"
-              type="submit"
-              disabled={generateMutation.isPending}
-              size="lg"
-              className="w-full md:w-auto min-w-[200px] h-12"
-            >
-              {generateMutation.isPending ? (
-                <>
-                  <RefreshCw className="w-5 h-5 mr-2 animate-spin" />
-                  Generating...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="w-5 h-5 mr-2" />
-                  Generate Ideas
-                </>
-              )}
-            </Button>
+            <div className="flex justify-center">
+              <Button
+                data-testid="button-generate"
+                type="submit"
+                disabled={generateMutation.isPending}
+                size="lg"
+                className="min-w-[200px] h-12"
+              >
+                {generateMutation.isPending ? (
+                  <>
+                    <RefreshCw className="w-5 h-5 mr-2 animate-spin" />
+                    Generating...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-5 h-5 mr-2" />
+                    Generate Ideas
+                  </>
+                )}
+              </Button>
+            </div>
           </form>
         </Form>
 
         {ideas.length > 0 && (
-          <div className="space-y-4 mt-8">
-            <h2 className="text-2xl font-semibold" data-testid="heading-generated-ideas">
-              Generated Ideas
-            </h2>
-            {ideas.map((idea, index) => (
-              <Card key={index} className="hover-elevate" data-testid={`card-idea-${index}`}>
-                <CardHeader className="flex flex-row items-start justify-between gap-4 space-y-0 pb-4">
-                  <CardTitle className="text-lg font-medium flex-1">
-                    Idea {index + 1}
-                  </CardTitle>
-                  <Button
-                    data-testid={`button-copy-idea-${index}`}
-                    size="icon"
-                    variant="ghost"
-                    onClick={() => copyToClipboard(idea)}
-                  >
-                    <Copy className="w-4 h-4" />
-                  </Button>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-foreground leading-relaxed" data-testid={`text-idea-${index}`}>
-                    {idea}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="mt-16 space-y-6">
+            <div className="text-center mb-8">
+              <h2 className="text-3xl font-semibold" data-testid="heading-generated-ideas">
+                Your Generated Ideas
+              </h2>
+              <p className="text-muted-foreground mt-2">Here are 5 creative ideas for you</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {ideas.map((idea, index) => (
+                <Card key={index} className="hover-elevate flex flex-col h-full transition-all duration-200" data-testid={`card-idea-${index}`}>
+                  <CardHeader className="flex flex-row items-start justify-between gap-4 space-y-0 pb-3">
+                    <div className="flex items-center gap-3">
+                      <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/20 text-primary font-semibold text-sm">
+                        {index + 1}
+                      </div>
+                      <CardTitle className="text-base font-semibold">Idea</CardTitle>
+                    </div>
+                    <Button
+                      data-testid={`button-copy-idea-${index}`}
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => copyToClipboard(idea)}
+                    >
+                      <Copy className="w-4 h-4" />
+                    </Button>
+                  </CardHeader>
+                  <CardContent className="flex-1">
+                    <p className="text-foreground leading-relaxed text-sm md:text-base" data-testid={`text-idea-${index}`}>
+                      {idea}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
         )}
       </div>

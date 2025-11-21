@@ -40,11 +40,21 @@ function extractAndParseJSON(text: string): any {
   return JSON.parse(cleanedText);
 }
 
+// Helper function to clean markdown formatting from text
+function cleanMarkdown(text: string): string {
+  return text
+    .replace(/\*\*/g, '') // Remove bold markdown (**)
+    .replace(/\*/g, '')   // Remove italic markdown (*)
+    .replace(/##/g, '')   // Remove heading markdown
+    .replace(/`/g, '')    // Remove code markdown
+    .trim();
+}
+
 export async function generateIdeas(prompt: string): Promise<string[]> {
   try {
     const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
-    const systemPrompt = `You are a creative content strategist specializing in social media. Generate creative, engaging content ideas based on user prompts. Provide exactly 5 unique ideas in a JSON array format. Each idea should be detailed and actionable. Respond ONLY with valid JSON in this exact format: { "ideas": ["idea1", "idea2", "idea3", "idea4", "idea5"] }`;
+    const systemPrompt = `You are a creative idea generator. Generate 5 unique, creative, and practical ideas based on the user's prompt. The ideas should be diverse and applicable across different contexts. Provide ONLY valid JSON in this exact format: { "ideas": ["idea1", "idea2", "idea3", "idea4", "idea5"] }. Do not use markdown formatting like ** or * in the ideas.`;
 
     const response = await model.generateContent({
       contents: [
@@ -61,7 +71,8 @@ export async function generateIdeas(prompt: string): Promise<string[]> {
 
     const text = response.response.text();
     const result = extractAndParseJSON(text);
-    return result.ideas || [];
+    const ideas = (result.ideas || []).map((idea: string) => cleanMarkdown(idea));
+    return ideas;
   } catch (error) {
     if (error instanceof Error && error.message.includes("API key")) {
       throw new Error("Gemini API key not configured. Please add your GEMINI_API_KEY.");
