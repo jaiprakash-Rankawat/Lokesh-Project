@@ -15,12 +15,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Prompt is required" });
       }
 
+      // Check if API key is configured
+      if (!process.env.GOOGLE_API_KEY && !process.env.GEMINI_API_KEY) {
+        return res.status(503).json({ 
+          error: "Gemini API key not configured. Please add GOOGLE_API_KEY to Replit Secrets. Visit https://ai.google.dev to create an API key.",
+          setupUrl: "https://ai.google.dev"
+        });
+      }
+
       const ideas = await generateIdeas(prompt);
       res.json({ ideas });
     } catch (error) {
       console.error("Generate ideas error:", error);
       res.status(500).json({ 
-        error: error instanceof Error ? error.message : "Failed to generate ideas" 
+        error: error instanceof Error ? error.message : "Failed to generate ideas",
+        hint: "Make sure your GOOGLE_API_KEY is set in Replit Secrets and has the correct permissions."
       });
     }
   });
@@ -34,12 +43,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Text is required" });
       }
 
+      // Check if API key is configured
+      if (!process.env.GOOGLE_API_KEY && !process.env.GEMINI_API_KEY) {
+        return res.status(503).json({ 
+          error: "Gemini API key not configured. Please add GOOGLE_API_KEY to Replit Secrets. Visit https://ai.google.dev to create an API key.",
+          setupUrl: "https://ai.google.dev"
+        });
+      }
+
       const result = await checkGrammar(text);
       res.json(result);
     } catch (error) {
       console.error("Grammar check error:", error);
       res.status(500).json({ 
-        error: error instanceof Error ? error.message : "Failed to check grammar" 
+        error: error instanceof Error ? error.message : "Failed to check grammar",
+        hint: "Make sure your GOOGLE_API_KEY is set in Replit Secrets and has the correct permissions."
       });
     }
   });

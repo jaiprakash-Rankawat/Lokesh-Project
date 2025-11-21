@@ -41,10 +41,19 @@ export default function Home() {
       setIdeas(data.ideas);
     },
     onError: (error: Error) => {
+      const errorMessage = error.message || "Please try again";
+      const isSetupError = errorMessage.includes("not configured") || errorMessage.includes("API key");
+      
       toast({
-        title: "Generation failed",
-        description: error.message || "Please try again",
+        title: isSetupError ? "Setup Required" : "Generation failed",
+        description: isSetupError 
+          ? "Click 'Setup Guide' in left sidebar to add your Gemini API key"
+          : errorMessage,
         variant: "destructive",
+        action: isSetupError ? {
+          label: "Setup",
+          onClick: () => window.open("https://ai.google.dev", "_blank"),
+        } : undefined,
       });
     },
   });
