@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -29,6 +29,7 @@ export default function GrammarCheck() {
   const [suggestions, setSuggestions] = useState<
     Array<{ original: string; suggestion: string; explanation: string }>
   >([]);
+  const resultsRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
   const form = useForm<GrammarFormData>({
@@ -37,6 +38,14 @@ export default function GrammarCheck() {
       text: "",
     },
   });
+
+  useEffect(() => {
+    if (correctedText && resultsRef.current) {
+      setTimeout(() => {
+        resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+    }
+  }, [correctedText]);
 
   const checkMutation = useMutation({
     mutationFn: (data: GrammarFormData) =>
@@ -178,37 +187,39 @@ export default function GrammarCheck() {
         </form>
       </Form>
 
-      {suggestions.length > 0 && (
-        <div className="space-y-4 mt-8">
-          <h2 className="text-2xl font-semibold" data-testid="heading-suggestions">
-            Suggestions
-          </h2>
-          <div className="grid gap-4">
-            {suggestions.map((suggestion, index) => (
-              <Card key={index} data-testid={`card-suggestion-${index}`}>
-                <CardContent className="p-4">
-                  <div className="flex flex-col md:flex-row md:items-start gap-4">
-                    <div className="flex-1 space-y-2">
-                      <div className="flex flex-wrap gap-2 items-start">
-                        <Badge variant="outline" className="bg-destructive/10" data-testid={`badge-original-${index}`}>
-                          {suggestion.original}
-                        </Badge>
-                        <span className="text-muted-foreground">→</span>
-                        <Badge variant="outline" className="bg-primary/10" data-testid={`badge-suggestion-${index}`}>
-                          {suggestion.suggestion}
-                        </Badge>
+      <div ref={resultsRef}>
+        {suggestions.length > 0 && (
+          <div className="space-y-4 mt-8">
+            <h2 className="text-2xl font-semibold" data-testid="heading-suggestions">
+              Suggestions
+            </h2>
+            <div className="grid gap-4">
+              {suggestions.map((suggestion, index) => (
+                <Card key={index} data-testid={`card-suggestion-${index}`}>
+                  <CardContent className="p-4">
+                    <div className="flex flex-col md:flex-row md:items-start gap-4">
+                      <div className="flex-1 space-y-2">
+                        <div className="flex flex-wrap gap-2 items-start">
+                          <Badge variant="outline" className="bg-destructive/10" data-testid={`badge-original-${index}`}>
+                            {suggestion.original}
+                          </Badge>
+                          <span className="text-muted-foreground">→</span>
+                          <Badge variant="outline" className="bg-primary/10" data-testid={`badge-suggestion-${index}`}>
+                            {suggestion.suggestion}
+                          </Badge>
+                        </div>
+                        <p className="text-sm text-muted-foreground" data-testid={`text-explanation-${index}`}>
+                          {suggestion.explanation}
+                        </p>
                       </div>
-                      <p className="text-sm text-muted-foreground" data-testid={`text-explanation-${index}`}>
-                        {suggestion.explanation}
-                      </p>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
