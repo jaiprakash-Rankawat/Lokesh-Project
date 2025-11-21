@@ -53,9 +53,14 @@ export default function GrammarCheck() {
       setSuggestions(data.suggestions || []);
     },
     onError: (error: Error) => {
+      const errorMessage = error.message || "Please try again";
+      const isSetupError = errorMessage.includes("not configured") || errorMessage.includes("API key");
+      
       toast({
-        title: "Check failed",
-        description: error.message || "Please try again",
+        title: isSetupError ? "Setup Required" : "Check failed",
+        description: isSetupError 
+          ? "Get your API key from https://ai.google.dev then add it to Replit Secrets as GOOGLE_API_KEY"
+          : errorMessage,
         variant: "destructive",
       });
     },

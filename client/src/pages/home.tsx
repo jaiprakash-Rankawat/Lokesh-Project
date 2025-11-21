@@ -47,13 +47,9 @@ export default function Home() {
       toast({
         title: isSetupError ? "Setup Required" : "Generation failed",
         description: isSetupError 
-          ? "Click 'Setup Guide' in left sidebar to add your Gemini API key"
+          ? "Get your API key from https://ai.google.dev then add it to Replit Secrets as GOOGLE_API_KEY"
           : errorMessage,
         variant: "destructive",
-        action: isSetupError ? {
-          label: "Setup",
-          onClick: () => window.open("https://ai.google.dev", "_blank"),
-        } : undefined,
       });
     },
   });
